@@ -1,4 +1,4 @@
-FROM mediawiki:1.46.2-fpm
+FROM mediawiki:1.47.0-fpm
 
 # System packages
 # (LuaSandbox for Scribunto already ships with the official mediawiki image)
