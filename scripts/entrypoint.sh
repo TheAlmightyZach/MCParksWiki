@@ -6,8 +6,14 @@ env >> /etc/environment
 DIR="/var/www/html"
 cd $DIR
 
+# DEBUG is only on for true/1/yes/on, same as in LocalSettings.php. Unset means off
+case "${DEBUG,,}" in
+    true|1|yes|on) IS_DEBUG=true ;;
+    *) IS_DEBUG=false ;;
+esac
+
 # Run production tasks if we aren't debugging
-if ! $DEBUG ; then
+if [ "$IS_DEBUG" = false ]; then
     ## LocalSettings manager
     LOCALSETTINGS_URL="https://raw.githubusercontent.com/TheAlmightyZach/MCParksWiki/main/LocalSettings.php"
     echo "Grabbing LocalSettings from GitHub"

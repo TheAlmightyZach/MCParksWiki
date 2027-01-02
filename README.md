@@ -32,7 +32,7 @@ Heads up: because `LocalSettings.php` is pulled from `main`, anything pushed to 
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_DOMAIN`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_SENDER` | Outgoing email |
 | `S3_NAME`, `S3_REGION`, `S3_KEY`, `S3_SECRET`, `S3_DOMAIN`, `S3_PREFIX` | File uploads stored in S3 (AWS extension) |
 | `DISCORD_WEBHOOK` | Recent-changes feed to Discord |
-| `DEBUG` | `true` = don't fetch LocalSettings or build the sitemap |
+| `DEBUG` | `true` = show error details in the browser, and don't fetch LocalSettings or build the sitemap. Unset or `false` = production |
 
 ## Running locally
 
@@ -68,7 +68,15 @@ Bundled with MediaWiki, plus these extras cloned at build time:
 2. Load it with `wfLoadExtension(...)` in `LocalSettings.php`.
 3. Push. **Order matters:** the new LocalSettings is live on the next restart, but the extension only exists once the new image is built and deployed. Deploy the image first, or the wiki will error on a missing extension.
 
-When MediaWiki has a major version bump, update the `REL1_xx` branches for the Wikimedia extensions to match.
+When MediaWiki has a major version bump, update the `REL1_xx` branches for the Wikimedia extensions and `mw-discord` to match.
+
+## Logs
+
+MediaWiki exceptions, PHP errors and file/S3 errors go to the container logs:
+
+```bash
+docker logs -f mediawiki
+```
 
 ## Misc
 

@@ -9,7 +9,7 @@ cd $DIR # Make sure we are set in the correct wd
 # Wikimedia extensions use their GitHub mirrors, Gerrit is unreliable from CI runners
 # TemplateStyles is bundled with MediaWiki 1.46+, don't clone it here
 declare -A repos=(
-    ["https://github.com/jayktaylor/mw-discord"]="REL1_35"
+    ["https://github.com/jayktaylor/mw-discord"]="REL1_47"
     ["https://github.com/edwardspec/mediawiki-aws-s3"]="master"
     ["https://github.com/StarCitizenTools/mediawiki-extensions-TabberNeue"]="main"
     ["https://github.com/wikimedia/mediawiki-extensions-Disambiguator"]="REL1_47 Disambiguator"
