@@ -27,7 +27,7 @@ services:
       DB_NAME: my_wiki
       DB_USER: wikiuser
       DB_PASS: *db-password
-    # Uncomment if using debug
+    # Uncomment to use your local LocalSettings.php instead of the one in the image
     #volumes:
       # - ./LocalSettings.php:/var/www/html/LocalSettings.php
   database:

@@ -14,11 +14,6 @@ esac
 
 # Run production tasks if we aren't debugging
 if [ "$IS_DEBUG" = false ]; then
-    ## LocalSettings manager
-    LOCALSETTINGS_URL="https://raw.githubusercontent.com/TheAlmightyZach/MCParksWiki/main/LocalSettings.php"
-    echo "Grabbing LocalSettings from GitHub"
-    curl $LOCALSETTINGS_URL -O
-
     ## Sitemap
     /bin/bash -c "/scripts/generateSitemap.sh"
     # Add sitemap to robots.txt, need to do it here to get the server url

@@ -20,6 +20,7 @@ RUN bash /tmp/extensionInstaller.sh && rm /tmp/extensionInstaller.sh
 
 # Config files and runtime scripts
 COPY config /
+COPY LocalSettings.php /var/www/html/LocalSettings.php
 COPY scripts /scripts
 RUN rm -f /scripts/extensionInstaller.sh && \
     chmod +x /scripts/*.sh && \
