@@ -1,0 +1,88 @@
+Adds an infobox to the page of a land (an area inside a park), and puts the page in [[:Category:Land]]. Empty fields aren't shown.
+
+== Fields ==
+<templatedata>
+{
+	"description": "Info panel for a land, meaning an area inside a park. Fill in what you know and leave the rest empty.",
+	"format": "block",
+	"params": {
+		"title": {
+			"aliases": ["title1"],
+			"label": "Name",
+			"description": "Name shown at the top of the infobox. Leave empty to use the page's name.",
+			"type": "line"
+		},
+		"image1": {
+			"aliases": ["image", "land-logo"],
+			"label": "Image",
+			"description": "Main picture or logo. Upload it to the wiki first, then enter only the file name, without [[File: ]] around it.",
+			"type": "wiki-file-name",
+			"example": "WorldShowcaseMCParks.png",
+			"suggested": true
+		},
+		"image2": {
+			"aliases": ["land-photo"],
+			"label": "Second image",
+			"description": "Another picture, shown below the first. Enter only the file name.",
+			"type": "wiki-file-name"
+		},
+		"theme_park_name": {
+			"label": "Park",
+			"description": "Park the land is in. Put [[ ]] around the name to link to the park's page.",
+			"type": "content",
+			"example": "[[Magic Kingdom]]",
+			"suggestedvalues": [
+				"[[Magic Kingdom]]",
+				"[[Epcot]]",
+				"[[Disney's Hollywood Studios]]",
+				"[[Animal Kingdom]]",
+				"[[Disneyland]]",
+				"[[Disney California Adventure]]",
+				"[[Disneyland Park (Paris)]]",
+				"Volcano Bay",
+				"Universal Studios Florida",
+				"[[Knott's Berry Farm]]"
+			],
+			"suggested": true
+		},
+		"status": {
+			"label": "Status",
+			"description": "Whether the land is open on MCParks right now.",
+			"type": "line",
+			"suggestedvalues": [
+				"Operating",
+				"Under Construction",
+				"Closed"
+			],
+			"suggested": true
+		},
+		"warp": {
+			"label": "Warp",
+			"description": "Full warp command, including \"/warp\".",
+			"type": "line",
+			"example": "/warp wdw/land",
+			"suggested": true
+		}
+	},
+	"paramOrder": [
+		"title",
+		"image1",
+		"image2",
+		"theme_park_name",
+		"status",
+		"warp"
+	]
+}
+</templatedata>
+
+== Copy and paste ==
+For the source editor:
+<pre style="display:table">
+{{Infobox land
+|title=
+|image1=
+|image2=
+|theme_park_name=
+|status=
+|warp=
+}}</pre>

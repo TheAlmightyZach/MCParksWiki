@@ -1,0 +1,157 @@
+Adds an infobox to the page of a ride, show or other attraction, and puts the page in [[:Category:Attractions]]. Empty fields aren't shown.
+
+== Fields ==
+<templatedata>
+{
+	"description": "Info panel for a ride, show or other attraction. Fill in what you know and leave the rest empty.",
+	"format": "block",
+	"params": {
+		"title": {
+			"aliases": ["title1"],
+			"label": "Name",
+			"description": "Name shown at the top of the infobox. Leave empty to use the page's name.",
+			"type": "line"
+		},
+		"image1": {
+			"aliases": ["image"],
+			"label": "Image",
+			"description": "Main picture. Upload it to the wiki first, then enter only the file name, without [[File: ]] around it.",
+			"type": "wiki-file-name",
+			"example": "Ohno.png",
+			"suggested": true
+		},
+		"image2": {
+			"label": "Second image",
+			"description": "Another picture, shown below the first. Enter only the file name.",
+			"type": "wiki-file-name"
+		},
+		"park": {
+			"label": "Park",
+			"description": "Park the attraction is in. Put [[ ]] around the name to link to the park's page.",
+			"type": "content",
+			"example": "[[Magic Kingdom]]",
+			"suggestedvalues": [
+				"[[Magic Kingdom]]",
+				"[[Epcot]]",
+				"[[Disney's Hollywood Studios]]",
+				"[[Animal Kingdom]]",
+				"[[Disneyland]]",
+				"[[Disney California Adventure]]",
+				"[[Disneyland Park (Paris)]]",
+				"Volcano Bay",
+				"Universal Studios Florida",
+				"[[Knott's Berry Farm]]"
+			],
+			"suggested": true
+		},
+		"land": {
+			"label": "Land",
+			"description": "Area of the park the attraction is in. Put [[ ]] around the name to link to the land's page.",
+			"type": "content",
+			"example": "[[Adventureland (Magic Kingdom)]]",
+			"suggested": true
+		},
+		"warp": {
+			"label": "Warp",
+			"description": "Warp name only. Leave out \"/warp\", it's added for you.",
+			"type": "line",
+			"example": "wdw/tiki",
+			"suggested": true
+		},
+		"status": {
+			"label": "Status",
+			"description": "Whether the attraction is open on MCParks right now.",
+			"type": "line",
+			"suggestedvalues": [
+				"Operating",
+				"Under Construction",
+				"Closed"
+			],
+			"suggested": true
+		},
+		"type": {
+			"label": "Type",
+			"description": "Kind of attraction.",
+			"type": "line",
+			"example": "Roller coaster",
+			"suggestedvalues": [
+				"Roller coaster",
+				"Boat ride",
+				"Dark ride",
+				"Drop tower",
+				"Spinning ride",
+				"Water slide",
+				"Walkthrough",
+				"Show"
+			],
+			"suggested": true
+		},
+		"duration": {
+			"label": "Duration",
+			"description": "How long it lasts, as minutes:seconds.",
+			"type": "line",
+			"example": "03:45",
+			"suggested": true
+		},
+		"parkpoints": {
+			"aliases": ["base_park_points"],
+			"label": "Park Points",
+			"description": "Park Points earned. Number only, the ₱ is added for you.",
+			"type": "line",
+			"example": "35",
+			"suggested": true
+		},
+		"capacity": {
+			"label": "Capacity",
+			"description": "How many riders it takes at once. If you only know the size of each vehicle, use Vehicle capacity instead.",
+			"type": "line",
+			"example": "16 riders per train"
+		},
+		"vehicle_capacity": {
+			"label": "Vehicle capacity",
+			"description": "How many riders fit in each vehicle.",
+			"type": "line",
+			"example": "6"
+		},
+		"opened": {
+			"label": "Opening date",
+			"description": "Date it opened on MCParks. Date only, the word \"Opened\" is added for you.",
+			"type": "line",
+			"example": "August 20th, 2023"
+		}
+	},
+	"paramOrder": [
+		"title",
+		"image1",
+		"image2",
+		"park",
+		"land",
+		"warp",
+		"status",
+		"type",
+		"duration",
+		"parkpoints",
+		"capacity",
+		"vehicle_capacity",
+		"opened"
+	]
+}
+</templatedata>
+
+== Copy and paste ==
+For the source editor:
+<pre style="display:table">
+{{Infobox attraction
+|title=
+|image1=
+|park=
+|land=
+|warp=
+|status=
+|type=
+|duration=
+|parkpoints=
+|capacity=
+|vehicle_capacity=
+|opened=
+}}</pre>
