@@ -30,10 +30,21 @@ jobs:
             type=ref,event=branch
             type=ref,event=pr
             type=sha,enable=${{ github.event_name == 'push' }}
-      - name: Build and push Docker image
+      - name: Build Docker image
         uses: docker/build-push-action@v7
         with:
           context: .
-          push: true
+          load: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+      - name: Test the image
+        timeout-minutes: 10
+        run: bash tests/smoke.sh "${{ fromJSON(steps.meta.outputs.json).tags[0] }}"
+      # Push the image that was just tested instead of building it again
+      - name: Push Docker image
+        env:
+          TAGS: ${{ steps.meta.outputs.tags }}
+        run: |
+          while read -r tag; do
+            docker push "$tag"
+          done <<< "$TAGS"
