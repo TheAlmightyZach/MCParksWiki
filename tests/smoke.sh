@@ -71,12 +71,13 @@ expect_webhook() { # TEXT, messages are sent just after the response so they can
 
 step "Starting the database and the Discord stand-in"
 docker network create "$ID" >/dev/null
+# The aliases are the host names the wiki connects to, since the container names are different on every run
 # Same major version as prod
-docker run -d --name "$ID-db" --network "$ID" \
+docker run -d --name "$ID-db" --network "$ID" --network-alias db \
     -e MARIADB_DATABASE=wiki -e MARIADB_USER=wiki -e MARIADB_PASSWORD="$DB_PASS" -e MARIADB_RANDOM_ROOT_PASSWORD=1 \
     --health-cmd 'healthcheck.sh --connect --innodb_initialized' --health-interval 2s --health-retries 60 \
     mariadb:11.8 >/dev/null
-docker run -d --name "$ID-discord" --network "$ID" -v "$TESTS_DIR/webhook.php:/webhook.php:ro" \
+docker run -d --name "$ID-discord" --network "$ID" --network-alias discord --no-healthcheck -v "$TESTS_DIR/webhook.php:/webhook.php:ro" \
     "$IMAGE" php -S 0.0.0.0:80 /webhook.php >/dev/null
 wait_healthy "$ID-db" 120
 
