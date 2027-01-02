@@ -12,6 +12,9 @@ case "${DEBUG,,}" in
     *) IS_DEBUG=false ;;
 esac
 
+## Database updates, a failure is logged but doesn't stop the wiki from starting
+/bin/bash /scripts/updateDatabase.sh
+
 # Run production tasks if we aren't debugging
 if [ "$IS_DEBUG" = false ]; then
     ## Sitemap

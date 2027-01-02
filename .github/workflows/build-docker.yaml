@@ -12,11 +12,6 @@ jobs:
   build-test:
     runs-on: ubuntu-latest
     steps:
-      - name: Restore Cache
-        uses: actions/cache@v6
-        with:
-          path: ./*
-          key: ${{ github.sha }}
       - name: Checkout repository
         uses: actions/checkout@v7
       - name: Log in to the Container registry
@@ -30,6 +25,11 @@ jobs:
         uses: docker/metadata-action@v6
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          # Branch or PR tag, plus a fixed sha-xxxxxxx tag for each pushed commit
+          tags: |
+            type=ref,event=branch
+            type=ref,event=pr
+            type=sha,enable=${{ github.event_name == 'push' }}
       - name: Build and push Docker image
         uses: docker/build-push-action@v7
         with:
