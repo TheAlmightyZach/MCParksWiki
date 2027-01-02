@@ -12,7 +12,7 @@ Docker image for [mcparks.wiki](https://www.mcparks.wiki). It's the official `me
 
   When `DEBUG=true`, it skips the sitemap step.
 - **supervisord** runs nginx, php-fpm, cron (rebuilds the sitemap nightly) and `scripts/jobRunner.sh` (processes the MediaWiki job queue, since `$wgJobRunRate = 0`).
-- **CI** (`.github/workflows/build-docker.yaml`): every push builds and pushes the image to `ghcr.io/thealmightyzach/mcparkswiki`, tagged by branch (so `main` → `:main`) and by commit (`:sha-xxxxxxx`).
+- **CI** (`.github/workflows/build-docker.yaml`): every push builds the image, tests it with `tests/smoke.sh`, and if that passes pushes it to `ghcr.io/thealmightyzach/mcparkswiki`, tagged by branch (so `main` → `:main`) and by commit (`:sha-xxxxxxx`).
 
 ### Settings split
 
@@ -70,6 +70,17 @@ Bundled with MediaWiki, plus these extras cloned at build time:
 3. Push, then deploy the new image. It contains both the extension and the settings that load it.
 
 `$MW_BRANCH` follows the MediaWiki version in the `Dockerfile`, so a major bump moves those extensions automatically. If one doesn't have a branch for the new version yet, the build fails instead of shipping a mismatch. AWS is pinned to a release tag and TabberNeue to a commit, so check both for new releases when bumping MediaWiki.
+
+## Testing
+
+CI runs `tests/smoke.sh` against every image before publishing it. It starts the image with an empty database and a stand-in for Discord, waits for the health check, then logs in, edits a page and uploads a file. If any of that fails, the image isn't published and the container logs are in the CI output.
+
+It stores uploads locally, so it doesn't cover S3. To run it yourself (needs Docker, `curl` and `jq`):
+
+```bash
+docker build -t mcparkswiki:dev .
+bash tests/smoke.sh mcparkswiki:dev
+```
 
 ## Deploying and rolling back
 
