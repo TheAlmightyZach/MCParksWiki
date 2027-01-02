@@ -1,0 +1,23 @@
+<includeonly>
+{{#invoke:infobox|infobox
+| title={{{title1|}}}
+| rows=
+{{#if: {{{park|}}} | {{infobox row|label=Park|field={{{park}}} }} }}
+{{#if: {{{land|}}} | {{infobox row|label=Land|field={{{land}}} }} }}
+{{#if: {{{warp|}}} | {{infobox row|label=Warp|field=/warp {{#invoke:infobox|strip|{{{warp}}}|/warp}} }} }}
+{{#if: {{{opened|}}} | {{infobox row|label=Opened|field=Opened {{{opened}}} }} }}
+{{#if: {{{duration|}}} | {{infobox row|label=Duration|field={{{duration}}} }} }}
+{{#if: {{{parkpoints|}}}{{{base_park_points|}}} | {{infobox row|label=Park Points|field=₱{{#invoke:infobox|strip|{{#if: {{{parkpoints|}}} | {{{parkpoints}}} | {{{base_park_points}}} }}|₱}} }} }}
+{{#if: {{{type|}}} | {{infobox row|label=Type|field={{{type}}} }} }}
+{{#if: {{{capacity|}}} | {{infobox row|label=Capacity|field={{{capacity}}} }} }}
+{{#if: {{{vehicle_capacity|}}} | {{infobox row|label=Vehicle Capacity|field={{{vehicle_capacity}}} }} }}
+{{#if: {{{status|}}} | {{infobox row|label=Status|field={{{status}}} }} }}
+}}
+
+<!-- Add to device category -->
+[[Category:Attractions]]
+</includeonly>
+<noinclude>
+<!-- Documentation -->
+{{documentation}}
+</noinclude>

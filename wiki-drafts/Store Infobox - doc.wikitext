@@ -1,0 +1,96 @@
+Adds an infobox to the page of a store or food stand, and puts the page in [[:Category:Shops]]. Empty fields aren't shown.
+
+== Fields ==
+<templatedata>
+{
+	"description": "Info panel for a store or food stand. Fill in what you know and leave the rest empty.",
+	"format": "block",
+	"params": {
+		"title": {
+			"aliases": ["title1"],
+			"label": "Name",
+			"description": "Name shown at the top of the infobox. Leave empty to use the page's name.",
+			"type": "line"
+		},
+		"image1": {
+			"aliases": ["image"],
+			"label": "Image",
+			"description": "Main picture. Upload it to the wiki first, then enter only the file name, without [[File: ]] around it.",
+			"type": "wiki-file-name",
+			"example": "Hot Dog2.png",
+			"suggested": true
+		},
+		"image2": {
+			"label": "Second image",
+			"description": "Another picture, shown below the first. Enter only the file name.",
+			"type": "wiki-file-name"
+		},
+		"park": {
+			"label": "Park",
+			"description": "Park the store is in. Put [[ ]] around the name to link to the park's page.",
+			"type": "content",
+			"example": "[[Magic Kingdom]]",
+			"suggestedvalues": [
+				"[[Magic Kingdom]]",
+				"[[Epcot]]",
+				"[[Disney's Hollywood Studios]]",
+				"[[Animal Kingdom]]",
+				"[[Disneyland]]",
+				"[[Disney California Adventure]]",
+				"[[Disneyland Park (Paris)]]",
+				"Volcano Bay",
+				"Universal Studios Florida",
+				"[[Knott's Berry Farm]]"
+			],
+			"suggested": true
+		},
+		"land": {
+			"label": "Land",
+			"description": "Area of the park the store is in. Put [[ ]] around the name to link to the land's page.",
+			"type": "content",
+			"example": "[[Adventureland (Magic Kingdom)]]",
+			"suggested": true
+		},
+		"status": {
+			"label": "Status",
+			"description": "Whether the store is open on MCParks right now.",
+			"type": "line",
+			"suggestedvalues": [
+				"Open",
+				"Under Construction",
+				"Closed"
+			],
+			"suggested": true
+		},
+		"warp": {
+			"label": "Warp",
+			"description": "Full warp command, including \"/warp\".",
+			"type": "line",
+			"example": "/warp wdw/emp",
+			"suggested": true
+		}
+	},
+	"paramOrder": [
+		"title",
+		"image1",
+		"image2",
+		"park",
+		"land",
+		"status",
+		"warp"
+	]
+}
+</templatedata>
+
+== Copy and paste ==
+For the source editor:
+<pre style="display:table">
+{{Store Infobox
+|title=
+|image1=
+|image2=
+|park=
+|land=
+|status=
+|warp=
+}}</pre>

@@ -1,0 +1,18 @@
+<includeonly>
+{{#invoke:infobox|infobox
+| title={{{title1|}}}
+| image1={{#if: {{{image1|}}}{{{image|}}} || {{{land-logo|}}} }}
+| image2={{{land-photo|}}}
+| rows=
+{{#if: {{{theme_park_name|}}} | {{infobox row|label=Park|field={{{theme_park_name}}} }} }}
+{{#if: {{{status|}}} | {{infobox row|label=Status|field={{{status}}} }} }}
+{{#if: {{{warp|}}} | {{infobox row|label=Warp|field={{{warp}}} }} }}
+}}
+
+<!-- Add to land category -->
+[[Category:Land]]
+</includeonly>
+<noinclude>
+<!-- Documentation -->
+{{documentation}}
+</noinclude>

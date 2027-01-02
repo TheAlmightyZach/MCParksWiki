@@ -1,0 +1,17 @@
+<includeonly>
+{{#invoke:infobox|infobox
+| title={{{title1|}}}
+| rows=
+{{#if: {{{park|}}} | {{infobox row|label=Park|field={{{park}}} }} }}
+{{#if: {{{land|}}} | {{infobox row|label=Land|field={{{land}}} }} }}
+{{#switch: {{{warp|}}} | | / | /warp = | #default = {{infobox row|label=Warp|field={{{warp}}} }} }}
+{{#if: {{{status|}}} | {{infobox row|label=Status|field={{{status}}} }} }}
+}}
+
+<!-- Add to store category -->
+[[Category:Shops]]
+</includeonly>
+<noinclude>
+<!-- Documentation -->
+{{documentation}}
+</noinclude>
