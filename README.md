@@ -4,13 +4,12 @@ Docker image for [mcparks.wiki](https://www.mcparks.wiki). It's the official `me
 
 ## How it fits together
 
-- **Image build** (`Dockerfile`): installs nginx, cron, supervisor and LuaSandbox, copies everything in `config/` over the root filesystem, then runs `scripts/extensionInstaller.sh` to clone extensions and run composer.
+- **Image build** (`Dockerfile`): installs nginx, cron and supervisor, runs `scripts/extensionInstaller.sh` to clone extensions and run composer, then copies in `config/` (over the root filesystem) and `LocalSettings.php`.
 - **On container start** (`scripts/entrypoint.sh`):
-  - pulls `LocalSettings.php` from this repo's `main` branch on GitHub,
   - generates the sitemap and adds it to `robots.txt`,
   - starts supervisord.
 
-  When `DEBUG=true`, it skips both of the first two steps.
+  When `DEBUG=true`, it skips the sitemap step.
 - **supervisord** runs nginx, php-fpm, cron (rebuilds the sitemap nightly) and `scripts/jobRunner.sh` (processes the MediaWiki job queue, since `$wgJobRunRate = 0`).
 - **CI** (`.github/workflows/build-docker.yaml`): every push builds and pushes the image to `ghcr.io/thealmightyzach/mcparkswiki`, tagged by branch (so `main` → `:main`).
 
@@ -18,10 +17,10 @@ Docker image for [mcparks.wiki](https://www.mcparks.wiki). It's the official `me
 
 | File | What's in it |
 | --- | --- |
-| `LocalSettings.php` | Wiki-specific config: skins, extensions, permissions, logos, SMTP, S3, Discord. **Fetched at runtime**, so changes go live on a container restart without needing a new image. |
+| `LocalSettings.php` | Wiki-specific config: skins, extensions, permissions, logos, SMTP, S3, Discord. Baked into the image. |
 | `config/var/www/html/CommonSettings.php` | Generic plumbing that's the same everywhere: DB connection, sitename/server/secret from env, URL paths, proxy IP handling. Baked into the image. |
 
-Heads up: because `LocalSettings.php` is pulled from `main`, anything pushed to `main` affects prod on the next restart.
+Settings changes go live when the new image is deployed: push, wait for CI to build it, then pull it and recreate the container. Restarting the old container isn't enough.
 
 ## Environment variables
 
@@ -32,12 +31,12 @@ Heads up: because `LocalSettings.php` is pulled from `main`, anything pushed to 
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_DOMAIN`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_SENDER` | Outgoing email |
 | `S3_NAME`, `S3_REGION`, `S3_KEY`, `S3_SECRET`, `S3_DOMAIN`, `S3_PREFIX` | File uploads stored in S3 (AWS extension) |
 | `DISCORD_WEBHOOK` | Recent-changes feed to Discord |
-| `DEBUG` | `true` = don't fetch LocalSettings or build the sitemap |
+| `DEBUG` | `true` = show error details in the browser, and don't build the sitemap on start. Unset or `false` = production |
 
 ## Running locally
 
 1. Copy `docker-compose.example.yaml` to `docker-compose.yaml` and change the passwords and `MW_SECRET`.
-2. To test local `LocalSettings.php` changes, leave `DEBUG: true` and uncomment the volume mount so your copy is used instead of the one on GitHub.
+2. To test local `LocalSettings.php` changes, uncomment the volume mount so your copy is used instead of the one in the image.
 3. `docker compose up -d`, then open http://localhost:8080.
 
 An empty database won't have any MediaWiki tables, so the easiest route is loading a dump from prod into the `database` container. After a MediaWiki version bump (or adding an extension that has its own tables), run the schema updater:
@@ -66,9 +65,17 @@ Bundled with MediaWiki, plus these extras cloned at build time:
 
 1. Add or update the repo in the `repos` array in `scripts/extensionInstaller.sh`: `["git url"]="BRANCH [DIRECTORY]"`. Set `DIRECTORY` when the repo name isn't the extension name (e.g. the `mediawiki-extensions-*` mirrors).
 2. Load it with `wfLoadExtension(...)` in `LocalSettings.php`.
-3. Push. **Order matters:** the new LocalSettings is live on the next restart, but the extension only exists once the new image is built and deployed. Deploy the image first, or the wiki will error on a missing extension.
+3. Push, then deploy the new image. It contains both the extension and the settings that load it.
 
-When MediaWiki has a major version bump, update the `REL1_xx` branches for the Wikimedia extensions to match.
+When MediaWiki has a major version bump, update the `REL1_xx` branches for the Wikimedia extensions and `mw-discord` to match.
+
+## Logs
+
+MediaWiki exceptions, PHP errors and file/S3 errors go to the container logs:
+
+```bash
+docker logs -f mediawiki
+```
 
 ## Misc
 

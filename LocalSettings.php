@@ -15,7 +15,14 @@ if (!defined('MEDIAWIKI')) {
 	exit;
 }
 
-if (getenv('DEBUG')) {
+## Send errors to the container logs (docker logs), MediaWiki discards them by default
+# FileOperation covers the file backend, including S3
+foreach (['exception', 'error', 'FileOperation'] as $channel) {
+	$wgDebugLogGroups[$channel] = ['destination' => 'php://stderr', 'level' => 'warning'];
+}
+
+# Environment variables are strings, so "false" has to be parsed to count as off
+if (filter_var(getenv('DEBUG'), FILTER_VALIDATE_BOOLEAN)) {
     if (function_exists('opcache_reset')) {
         opcache_reset(); // clears cache, doesn't disable
     }
